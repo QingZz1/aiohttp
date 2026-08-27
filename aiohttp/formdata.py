@@ -132,8 +132,11 @@ class FormData:
         else:
             content_type = "application/x-www-form-urlencoded; charset=%s" % charset
 
+        encoded_data = urlencode(data, doseq=True, encoding=charset)
+        if isinstance(encoded_data, str):
+            encoded_data = encoded_data.encode()
         return payload.BytesPayload(
-            urlencode(data, doseq=True, encoding=charset).encode(),
+            encoded_data,
             content_type=content_type,
         )
 
