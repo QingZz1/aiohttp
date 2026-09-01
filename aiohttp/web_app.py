@@ -13,6 +13,7 @@ from collections.abc import (
     Sequence,
 )
 from functools import lru_cache, partial, update_wrapper
+from typing import TYPE_CHECKING
 from typing import Any, TypeVar, cast, final, overload
 
 from aiosignal import Signal
