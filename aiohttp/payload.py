@@ -10,7 +10,6 @@ from abc import ABC, abstractmethod
 from collections.abc import Iterable
 from itertools import chain
 from typing import (
-    IO,
     TYPE_CHECKING,
     Any,
     Dict,
@@ -449,8 +448,15 @@ class StringPayload(BytesPayload):
                 content_type = "text/plain; charset=%s" % encoding
             real_encoding = encoding
 
+        if sys.version_info >= (3, 13):
+            # In Python 3.13+, str.encode() accepts a 'surrogatepass' argument.
+            # We use it to handle non-UTF-8 sequences in the payload data.
+            value = value.encode(real_encoding, "surrogatepass")
+        else:
+            value = value.encode(real_encoding)
+
         super().__init__(
-            value.encode(real_encoding),
+            value,
             encoding=real_encoding,
             content_type=content_type,
             *args,
