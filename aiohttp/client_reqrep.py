@@ -623,7 +623,7 @@ class ClientResponse(HeadersMixin):
         """Read response payload."""
         if self._body is None:
             try:
-                self._body = await self.content.read()
+                self._body = self.content.read()
                 for trace in self._traces:
                     await trace.send_response_chunk_received(
                         self.method, self.url, self._body
