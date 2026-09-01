@@ -321,6 +321,8 @@ class StreamReader(AsyncStreamReaderMixin):
         self._http_chunk_splits.append(self.total_bytes)
 
         # wake up readchunk when end of http chunk received
+        if self._waiter is None:
+            self._waiter = self._loop.create_future()
         waiter = self._waiter
         if waiter is not None:
             self._waiter = None
@@ -422,7 +424,9 @@ class StreamReader(AsyncStreamReaderMixin):
         # because waiter maybe triggered on chunk end,
         # without feeding any data
         while not self._buffer and not self._eof:
-            await self._wait("readany")
+            if self._waiter is None:
+                self._waiter = self._loop.create_future()
+            await self._waiter
 
         return self._read_nowait(-1)
 
