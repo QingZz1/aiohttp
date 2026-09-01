@@ -1091,7 +1091,10 @@ class ClientRequest:
             return
 
         # FormData
-        maybe_payload = body() if isinstance(body, FormData) else body
+        if isinstance(body, FormData):
+            maybe_payload = body()
+        else:
+            maybe_payload = body
 
         try:
             body_payload = payload.PAYLOAD_REGISTRY.get(maybe_payload, disposition=None)
