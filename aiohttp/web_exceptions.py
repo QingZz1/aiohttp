@@ -257,6 +257,7 @@ class HTTPNotFound(HTTPClientError):
 
 class HTTPMethodNotAllowed(HTTPClientError):
     status_code = 405
+    __slots__ = ("_reason",)
 
     def __init__(
         self,
