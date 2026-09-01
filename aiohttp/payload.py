@@ -450,7 +450,7 @@ class StringPayload(BytesPayload):
             real_encoding = encoding
 
         super().__init__(
-            value.encode(real_encoding),
+            value,
             encoding=real_encoding,
             content_type=content_type,
             *args,
