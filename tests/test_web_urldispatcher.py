@@ -268,7 +268,7 @@ async def test_follow_symlink_directory_traversal_after_normalization(
     symlink_target_file.write_text("readable")
 
     my_symlink_path = sandbox_path / "my_symlink"
-    pathlib.Path(str(my_symlink_path)).symlink_to(str(symlink_target_path), True)
+    my_symlink_path.symlink_to(symlink_target_path, is_dir=True)
 
     app = web.Application()
 
