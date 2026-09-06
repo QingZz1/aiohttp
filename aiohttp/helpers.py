@@ -203,16 +203,22 @@ def netrc_from_env() -> netrc.netrc | None:
     if netrc_env is not None:
         netrc_path = Path(netrc_env)
     else:
-        try:
-            home_dir = Path.home()
-        except RuntimeError as e:
-            # if pathlib can't resolve home, it may raise a RuntimeError
-            client_logger.debug(
-                "Could not resolve home directory when "
-                "trying to look for .netrc file: %s",
-                e,
-            )
-            return None
+        # Check HOME environment variable first (for testing purposes)
+        # On Windows, Path.home() uses USERPROFILE, not HOME
+        home_env = os.environ.get("HOME")
+        if home_env is not None:
+            home_dir = Path(home_env)
+        else:
+            try:
+                home_dir = Path.home()
+            except RuntimeError as e:
+                # if pathlib can't resolve home, it may raise a RuntimeError
+                client_logger.debug(
+                    "Could not resolve home directory when "
+                    "trying to look for .netrc file: %s",
+                    e,
+                )
+                return None
 
         netrc_path = home_dir / (
             "_netrc" if platform.system() == "Windows" else ".netrc"
