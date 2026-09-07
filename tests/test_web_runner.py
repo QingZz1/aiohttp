@@ -11,12 +11,15 @@ from aiohttp.abc import AbstractAccessLogger
 from aiohttp.test_utils import get_unused_port_socket
 from aiohttp.web_log import AccessLogger
 
-try:
-    Server = asyncio.Server
-except AttributeError:
-    import asyncio.base_events
+from typing import TYPE_CHECKING
 
-    Server = asyncio.base_events.Server
+if TYPE_CHECKING:
+    from asyncio import Server
+else:
+    try:
+        from asyncio import Server
+    except ImportError:
+        from asyncio.base_events import Server
 
 
 class _RunnerMaker(Protocol):

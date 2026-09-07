@@ -34,12 +34,15 @@ from aiohttp.log import access_logger
 from aiohttp.web_protocol import RequestHandler
 from aiohttp.web_runner import BaseRunner
 
-try:
-    Server = asyncio.Server
-except AttributeError:
-    import asyncio.base_events
+from typing import TYPE_CHECKING
 
-    Server = asyncio.base_events.Server
+if TYPE_CHECKING:
+    from asyncio import Server
+else:
+    try:
+        from asyncio import Server
+    except ImportError:
+        from asyncio.base_events import Server
 
 
 _has_unix_domain_socks = hasattr(socket, "AF_UNIX")
