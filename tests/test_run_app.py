@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 from typing import (
+    TYPE_CHECKING,
     Any,
     AsyncIterator,
     Awaitable,
@@ -34,12 +35,15 @@ from aiohttp.log import access_logger
 from aiohttp.web_protocol import RequestHandler
 from aiohttp.web_runner import BaseRunner
 
-try:
+if TYPE_CHECKING:
     Server = asyncio.Server
-except AttributeError:
-    import asyncio.base_events
+else:
+    try:
+        Server = asyncio.Server
+    except AttributeError:
+        import asyncio.base_events
 
-    Server = asyncio.base_events.Server
+        Server = asyncio.base_events.Server
 
 
 _has_unix_domain_socks = hasattr(socket, "AF_UNIX")

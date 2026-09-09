@@ -1,7 +1,7 @@
 import asyncio
 import platform
 import signal
-from typing import Any, Iterator, NoReturn, Protocol, Union
+from typing import TYPE_CHECKING, Any, Iterator, NoReturn, Protocol, Union
 from unittest import mock
 
 import pytest
@@ -11,12 +11,15 @@ from aiohttp.abc import AbstractAccessLogger
 from aiohttp.test_utils import get_unused_port_socket
 from aiohttp.web_log import AccessLogger
 
-try:
+if TYPE_CHECKING:
     Server = asyncio.Server
-except AttributeError:
-    import asyncio.base_events
+else:
+    try:
+        Server = asyncio.Server
+    except AttributeError:
+        import asyncio.base_events
 
-    Server = asyncio.base_events.Server
+        Server = asyncio.base_events.Server
 
 
 class _RunnerMaker(Protocol):
