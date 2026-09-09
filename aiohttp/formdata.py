@@ -133,7 +133,7 @@ class FormData:
             content_type = "application/x-www-form-urlencoded; charset=%s" % charset
 
         return payload.BytesPayload(
-            urlencode(data, doseq=True, encoding=charset).encode(),
+            urlencode(data, doseq=True, encoding=charset, errors="replace").encode(),
             content_type=content_type,
         )
 
